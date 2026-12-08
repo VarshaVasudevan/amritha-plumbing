@@ -1,0 +1,190 @@
+.section {
+  padding: 90px 0;
+  background: var(--bg-primary);
+}
+
+.title {
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.subtitle {
+  text-align: center;
+  color: var(--text-secondary);
+  max-width: 760px;
+  margin: 0 auto 50px;
+  line-height: 1.7;
+}
+
+/* =========================================
+   GRID LAYOUT - FORCES 4 COLUMNS
+   ========================================= */
+.grid {
+  display: grid;
+  /* This forces exactly 4 columns of equal width */
+  grid-template-columns: repeat(4, 1fr); 
+  gap: 20px;
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: all var(--transition);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--accent);
+}
+
+.imageWrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5; /* Keeps images tall */
+  overflow: hidden;
+  background: var(--bg-secondary);
+}
+
+/* --- SLIDER SLIDES --- */
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.4s ease-in-out;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.slideActive {
+  position: absolute;
+  inset: 0;
+  opacity: 1;
+  transition: opacity 0.4s ease-in-out;
+  z-index: 2;
+}
+
+.image {
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card:hover .slideActive .image {
+  transform: scale(1.05);
+}
+
+/* --- SLIDER ARROWS --- */
+.arrowLeft,
+.arrowRight {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  cursor: pointer;
+  opacity: 0;
+  transition: all var(--transition);
+  line-height: 1;
+  padding-bottom: 2px;
+}
+
+.arrowLeft { left: 8px; }
+.arrowRight { right: 8px; }
+
+.card:hover .arrowLeft,
+.card:hover .arrowRight {
+  opacity: 1;
+}
+
+.arrowLeft:hover,
+.arrowRight:hover {
+  background: var(--accent);
+  color: #000;
+}
+
+/* --- SLIDER DOTS --- */
+.dots {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  z-index: 10;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  transition: all var(--transition);
+}
+
+.dotActive {
+  background: var(--accent);
+  width: 16px;
+  border-radius: 10px;
+}
+
+/* --- META INFO --- */
+.meta {
+  padding: 16px 18px;
+  flex-grow: 1; /* Keeps cards equal height */
+}
+
+.tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--bg-secondary);
+  padding: 3px 10px;
+  border-radius: 50px;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.meta p {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* =========================================
+   RESPONSIVE BREAKPOINTS
+   ========================================= */
+
+/* Tablets (iPad, etc.) - Switch to 2 columns */
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile Phones - Switch to 1 column */
+@media (max-width: 600px) {
+  .section {
+    padding: 60px 0;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

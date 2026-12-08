@@ -1,0 +1,157 @@
+.section {
+  padding: 90px 0;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 40px;
+  background: linear-gradient(135deg, var(--bg-card), var(--bg-secondary));
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 56px;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: -100px;
+  right: -100px;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, var(--accent-glow), transparent 70%);
+  pointer-events: none;
+}
+
+.left {
+  position: relative;
+  z-index: 1;
+}
+
+.title {
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+
+.subtitle {
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: 32px;
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.icon {
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+}
+
+.item strong {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.item span,
+.item a {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.item a {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.right {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+}
+
+.badgeBox {
+  background: var(--accent);
+  color: #fff;
+  padding: 24px;
+  border-radius: var(--radius);
+  text-align: center;
+  box-shadow: 0 8px 24px var(--accent-glow);
+}
+
+.badgeBox h3 {
+  font-size: 1.3rem;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.badgeBox p {
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.ctaBtn,
+.waBtn {
+  display: block;
+  text-align: center;
+  padding: 14px;
+  border-radius: 50px;
+  font-weight: 700;
+  transition: all var(--transition);
+}
+
+.ctaBtn {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 6px 20px var(--accent-glow);
+}
+
+.ctaBtn:hover {
+  background: var(--accent-light);
+  transform: translateY(-3px);
+}
+
+.waBtn {
+  background: #25d366;
+  color: #fff;
+  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.3);
+}
+
+.waBtn:hover {
+  background: #1ebe5d;
+  transform: translateY(-3px);
+}
+
+@media (max-width: 800px) {
+  .card {
+    grid-template-columns: 1fr;
+    padding: 32px;
+  }
+  .section {
+    padding: 60px 0;
+  }
+}
